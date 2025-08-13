@@ -1,0 +1,36 @@
+<div class="container my-3">
+    <h1>Add your note</h1>
+    {{#if user}}
+    {{> _createNote}}
+    {{else}}
+    <p class="text-danger">* Please login to add your note!</p>
+    {{/if}}
+
+    <hr class="my-3">
+
+    <h2>Your Notes</h2>
+    {{#if user}}
+    
+    {{#if notes}}
+    <div class="row">
+        {{#each notes}}
+        {{> _noteCard this}}
+        {{/each}}
+    </div>
+    {{else}}
+    <p>You do not have any notes! Please add your first note.</p>
+    {{/if}}
+
+    {{else}}
+    <p class="text-danger">* Please login to see your notes!</p>
+    {{/if}}
+</div>
+
+<script>
+    const deleteNote = (noteId) => {
+        if (!window.confirm("Are you sure, you want to delete this note ?")) return;
+
+        const url = `/delete-note/${noteId}`;
+        window.location.href = url;
+    }
+</script>
